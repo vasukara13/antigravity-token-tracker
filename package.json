@@ -1,0 +1,55 @@
+{
+  "name": "antigravity-token-tracker",
+  "displayName": "Antigravity Token & Context Tracker",
+  "description": "Live context window gauge and per-prompt input/cache/output token usage tracker for Antigravity IDE.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vasukara13/antigravity-token-tracker.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "antigravityTokenTracker.openDashboard",
+        "title": "Antigravity: Open Token Usage & Context Window"
+      },
+      {
+        "command": "antigravityTokenTracker.refresh",
+        "title": "Antigravity: Refresh Token Usage"
+      }
+    ],
+    "configuration": {
+      "title": "Antigravity Token Tracker",
+      "properties": {
+        "antigravityTokenTracker.refreshIntervalMs": {
+          "type": "number",
+          "default": 2500,
+          "minimum": 1000,
+          "description": "Polling interval in milliseconds for live transcript updates."
+        },
+        "antigravityTokenTracker.contextLimits": {
+          "type": "object",
+          "default": {
+            "gemini": 1048576,
+            "claude": 200000,
+            "gpt": 128000,
+            "default": 1048576
+          },
+          "description": "Context window token limits matched by lowercase model prefix."
+        }
+      }
+    }
+  }
+}
